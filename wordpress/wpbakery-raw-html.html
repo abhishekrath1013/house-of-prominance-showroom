@@ -1,4 +1,3 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>House of Prominance · Delhi</title><style>body{margin:0}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:wght@400;500&family=Poppins:wght@200;300;400;500;600&display=swap">
@@ -154,7 +153,7 @@ html.lenis,html.lenis body{height:auto}
 .hop-visit-bg img{position:absolute;max-width:none;width:149%;min-height:170%;object-fit:cover;object-position:80% 90%;left:-10%;bottom:-6%}
 .hop-visit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,32,54,.55),rgba(20,32,54,.15) 55%,rgba(20,32,54,.1))}
 .hop-visit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
-.hop-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,725px);gap:60px;align-items:center}
+.hop-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(725px,58%));gap:60px;align-items:center}
 .hop-visit .hop-eyebrow{color:var(--gold);font-size:10.5px;margin-bottom:12px}
 .hop-visit .hop-h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,66px);line-height:1.1;color:#fff;letter-spacing:-.005em}
 .hop-visit-copy .hop-p{color:rgba(255,255,255,.92);font-family:'Poppins',sans-serif;font-weight:300;font-size:16px;line-height:1.8;margin-top:24px;max-width:420px}
@@ -206,9 +205,10 @@ html.lenis,html.lenis body{height:auto}
  .hop .hop-menu a::after{display:none}
  .hop-hero-main{min-height:0}
  .hop-hero-bg img{object-position:80% center}
- .hop-hero-main::after{background:linear-gradient(180deg,rgba(14,24,42,.55),rgba(14,24,42,.35) 45%,rgba(14,24,42,.75))}
+ .hop-hero-main::after{background:linear-gradient(180deg,rgba(14,24,42,.62),rgba(14,24,42,.5) 40%,rgba(14,24,42,.82))}
  .hop-hero-body{min-height:0;padding-top:150px;padding-bottom:60px}
- .hop-facts .hop-wrap{grid-template-columns:1fr;gap:18px;padding-top:26px;padding-bottom:28px}
+ .hop-facts .hop-wrap{grid-template-columns:repeat(3,1fr);gap:18px;padding-top:24px;padding-bottom:26px}
+ .hop-facts b{font-size:clamp(17px,2.9vw,26px)}
  .hop-house{padding:64px 0 72px}
  .hop-house-head,.hop-coll-head,.hop-mfg-grid,.hop-net-grid,.hop-many-grid,.hop-visit-grid{grid-template-columns:1fr;gap:28px}
  .hop-house-head .hop-copy{padding-top:0}
@@ -216,7 +216,7 @@ html.lenis,html.lenis body{height:auto}
  .hop-imag{padding:70px 0 90px}
  .hop-imag-frame{grid-template-columns:1fr}
  .hop-imag-frame::before,.hop-imag-frame::after{display:none}
- .hop-imag-img{min-height:0;aspect-ratio:4/3.2;border-radius:6px}
+ .hop-imag-img{min-height:0;aspect-ratio:16/10;border-radius:6px}
  .hop-imag-copy{padding:34px 0 64px;max-width:none}
  .hop-seal{right:0;bottom:-40px;width:96px}
  .hop-coll{padding:72px 0}
@@ -226,20 +226,42 @@ html.lenis,html.lenis body{height:auto}
  .hop-grid.g3 .hop-card:last-child{grid-column:1/-1}
  .hop-grid.g3 .hop-card:last-child figure{aspect-ratio:631/291}
  .hop-mfg{padding:64px 0}
- .hop-mfg-img{order:-1;aspect-ratio:4/3}
+ .hop-mfg-img{order:-1;aspect-ratio:16/10}
  .hop-net{padding:72px 0}
  .hop-map{order:-1;margin:0}
  .hop-map img{max-width:480px;margin:0 auto}
  .hop-many{padding:64px 0}
- .hop-many-img{aspect-ratio:4/3.4}
+ .hop-many-img{aspect-ratio:16/11}
  .hop-visit{padding:72px 0}
+ .hop-visit-bg img{width:100%;height:100%;min-height:0;left:0;bottom:0;object-position:78% 75%}
+ .hop-visit::before{background:linear-gradient(180deg,rgba(14,22,40,.72),rgba(14,22,40,.55) 45%,rgba(14,22,40,.78))}
  .hop-foot-top{flex-direction:column}
 }
 @media (max-width:600px){
+ .hop-facts .hop-wrap{grid-template-columns:1fr;gap:16px}
+ .hop-facts b{font-size:22px}
+ .hop-imag-img{aspect-ratio:4/3.2}
+ .hop-mfg-img{aspect-ratio:4/3}
+ .hop-many-img{aspect-ratio:4/3.4}
+ .hop .hop-h1{font-size:clamp(32px,9.4vw,48px)}
+}
+@media (max-width:400px){
+ .hop .hop-h2{font-size:28px}
+ .hop .hop-visit .hop-h2{font-size:36px}
+ .hop-form-card{padding:26px 14px}
+ .hop .hop-form select{font-size:13px;padding:0 34px 0 12px;background-position:right 12px center}
+ .hop .hop-form input{font-size:13px;padding:0 12px}
+}
+@media (max-width:520px){
+ .hop-mfg .hop-stat:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+ .hop-stat b{font-size:clamp(28px,9vw,40px)}
  .hop-grid.g3{grid-template-columns:1fr}
  .hop .hop-form{grid-template-columns:1fr}
  .hop-form-card{padding:30px 20px}
  .hop-net .hop-stats{gap:24px 40px}
+ .hop-mfg .hop-stats{gap:28px 24px}
  .hop-actions{gap:18px}
  .hop-foot-nav{gap:10px 24px}
  .hop-foot-bot{flex-direction:column}
@@ -248,10 +270,10 @@ html.lenis,html.lenis body{height:auto}
 <div class="hop" id="hop-root">
 <section class="hop-hero" aria-label="House of Prominance Delhi">
  <div class="hop-hero-main">
-  <div class="hop-hero-bg"><img src="../images/hero-building.webp" srcset="../images/hero-building-1920.webp 1920w, ../images/hero-building.webp 3840w" sizes="100vw" width="3840" height="2160" alt="House of Prominance Experience Centre façade at dusk" fetchpriority="high" decoding="async"></div>
+  <div class="hop-hero-bg"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/hero-building.webp" srcset="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/hero-building-1920.webp 1920w, https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/hero-building.webp 3840w" sizes="100vw" width="3840" height="2160" alt="House of Prominance Experience Centre façade at dusk" fetchpriority="high" decoding="async"></div>
   <header class="hop-nav">
     <div class="hop-wrap">
-      <a class="hop-logo" href="#hop-root" aria-label="House of Prominance"><img src="../images/logo-house-of-prominance.png" alt="House of Prominance" width="332" height="186"></a>
+      <a class="hop-logo" href="#hop-root" aria-label="House of Prominance"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/logo-house-of-prominance.png" alt="House of Prominance" width="332" height="186"></a>
       <nav class="hop-menu" id="hop-menu" aria-label="Page sections">
         <a href="#hop-house">The House</a>
         <a href="#hop-collections">The collections</a>
@@ -289,13 +311,13 @@ html.lenis,html.lenis body{height:auto}
         <p class="hop-p">House of Prominance brings those choices together so that every part of a space belongs with the rest.</p>
       </div>
     </div>
-    <div class="hop-house-img hop-reveal"><img src="../images/intro-interior.webp" alt="Living room opening onto a garden beside a walnut kitchen" loading="lazy" decoding="async"></div>
+    <div class="hop-house-img hop-reveal"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/intro-interior.webp" alt="Living room opening onto a garden beside a walnut kitchen" loading="lazy" decoding="async"></div>
   </div>
 </section>
 <section class="hop-imag">
   <div class="hop-wrap">
     <div class="hop-imag-frame">
-      <div class="hop-imag-img hop-reveal"><img src="../images/cnc-craft.webp" alt="A CNC router cutting timber, sawdust in the air" loading="lazy" decoding="async"></div>
+      <div class="hop-imag-img hop-reveal"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/cnc-craft.webp" alt="A CNC router cutting timber, sawdust in the air" loading="lazy" decoding="async"></div>
       <div class="hop-imag-copy hop-reveal" style="--d:.12s">
         <span class="hop-eyebrow">Why House of Prominance</span>
         <h2 class="hop-h2">Where imagination<br>takes form.</h2>
@@ -303,7 +325,7 @@ html.lenis,html.lenis body{height:auto}
         <hr>
         <p class="hop-gold">One standard, from the façade to the sofa.</p>
       </div>
-      <img class="hop-seal" src="../images/wax-seal.webp" alt="" width="140" height="140" loading="lazy" aria-hidden="true">
+      <img class="hop-seal" src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/wax-seal.webp" alt="" width="140" height="140" loading="lazy" aria-hidden="true">
     </div>
   </div>
 </section>
@@ -315,25 +337,25 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <div class="hop-grid g2">
       <article class="hop-card hop-reveal">
-        <figure><img src="../images/upvc-windows.webp" alt="uPVC sliding doors opening to a courtyard garden" loading="lazy" decoding="async"></figure>
+        <figure><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/upvc-windows.webp" alt="uPVC sliding doors opening to a courtyard garden" loading="lazy" decoding="async"></figure>
         <div class="hop-card-body"><small>Prominance Window Systems</small><h3>uPVC windows &amp; doors</h3><p>Sliding and casement systems bring in daylight. Profiles are 100% lead-free, with acoustic performance designed to reduce outside noise.</p></div>
       </article>
       <article class="hop-card hop-reveal" style="--d:.1s">
-        <figure><img src="../images/aluminium-windows.webp" alt="Slim aluminium sliding doors facing a pool terrace" loading="lazy" decoding="async"></figure>
+        <figure><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/aluminium-windows.webp" alt="Slim aluminium sliding doors facing a pool terrace" loading="lazy" decoding="async"></figure>
         <div class="hop-card-body"><small>Prominance Window Systems</small><h3>Aluminium windows &amp; doors</h3><p>Slim 6063-T6 alloy frames carry expansive glazing, with finishes in a range of shades, wood grains and textures.</p></div>
       </article>
     </div>
     <div class="hop-grid g3">
       <article class="hop-card hop-reveal">
-        <figure><img src="../images/customised-interiors.webp" alt="Dining and living area with walnut joinery" loading="lazy" decoding="async"></figure>
+        <figure><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/customised-interiors.webp" alt="Dining and living area with walnut joinery" loading="lazy" decoding="async"></figure>
         <div class="hop-card-body"><small>Homworks</small><h3>Customised interiors</h3><p>Custom kitchens, wardrobes, doors and interiors. Designed and installed by Homworks.</p></div>
       </article>
       <article class="hop-card hop-reveal" style="--d:.1s">
-        <figure><img src="../images/sofas-upholstery.webp" alt="Woman seated on a navy bouclé sofa" loading="lazy" decoding="async" style="object-position:50% 70%"></figure>
+        <figure><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/sofas-upholstery.webp" alt="Woman seated on a navy bouclé sofa" loading="lazy" decoding="async" style="object-position:50% 70%"></figure>
         <div class="hop-card-body"><small>Homworks</small><h3>Sofas &amp; upholstery</h3><p>Explore tailored upholstery, seat depth and back support—from bouclé to leather.</p></div>
       </article>
       <article class="hop-card hop-reveal" style="--d:.2s">
-        <figure><img src="../images/architectural-surfaces.webp" alt="Timber louver panel against a travertine wall" loading="lazy" decoding="async"></figure>
+        <figure><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/architectural-surfaces.webp" alt="Timber louver panel against a travertine wall" loading="lazy" decoding="async"></figure>
         <div class="hop-card-body"><small>Uniceil</small><h3>Architectural surfaces</h3><p>Baffle and soffit systems, plus WPE façade, louver and cladding solutions.</p></div>
       </article>
     </div>
@@ -352,7 +374,7 @@ html.lenis,html.lenis body{height:auto}
           <div class="hop-stat hop-reveal" style="--d:.2s"><b><span class="hop-count" data-to="234">234</span></b><small>Quality control points</small><span>Homworks inspection system</span></div>
         </div>
       </div>
-      <div class="hop-mfg-img hop-reveal" style="--d:.1s"><img src="../images/manufacturing-facility.webp" alt="Aerial view of the manufacturing facility" loading="lazy" decoding="async"></div>
+      <div class="hop-mfg-img hop-reveal" style="--d:.1s"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/manufacturing-facility.webp" alt="Aerial view of the manufacturing facility" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -370,25 +392,25 @@ html.lenis,html.lenis body{height:auto}
         <h3 class="hop-eyebrow">Experience centres</h3>
         <ul class="hop-cities"><li>Bengaluru</li><li>Chennai</li><li>Erode</li><li>Coimbatore</li><li>Hyderabad</li><li>Guwahati</li><li>Delhi</li></ul>
       </div>
-      <div class="hop-map hop-reveal" style="--d:.1s"><img src="../images/india-map.webp" alt="Dotted map of India marking House of Prominance experience centres" width="825" height="880" loading="lazy" decoding="async"></div>
+      <div class="hop-map hop-reveal" style="--d:.1s"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/india-map.webp" alt="Dotted map of India marking House of Prominance experience centres" width="825" height="880" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
 <section class="hop-many">
   <div class="hop-wrap">
     <div class="hop-many-grid">
-      <div class="hop-many-img hop-reveal"><img src="../images/living-ceiling.webp" alt="Living space beneath a timber baffle ceiling" loading="lazy" decoding="async"></div>
+      <div class="hop-many-img hop-reveal"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/living-ceiling.webp" alt="Living space beneath a timber baffle ceiling" loading="lazy" decoding="async"></div>
       <div class="hop-reveal" style="--d:.1s">
         <h2 class="hop-h2">Many possibilities.<br>One house.</h2>
         <p class="hop-p">From the window that frames the morning to the ceiling that softens an evening, every element of a space belongs to something larger. House of Prominance brings them together with one standard of design, engineering and craft, so that a home is complete from the first sketch to the final handover.</p>
         <hr>
-        <img class="hop-brands" src="../images/brand-logos.png" alt="Prominance uPVC Window Systems, Prominance Homworks, Prominance Uniceil" width="1083" height="115" loading="lazy" decoding="async">
+        <img class="hop-brands" src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/brand-logos.png" alt="Prominance uPVC Window Systems, Prominance Homworks, Prominance Uniceil" width="1083" height="115" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
 <section class="hop-visit" id="hop-visit">
-  <div class="hop-visit-bg"><img src="../images/hero-building.webp" srcset="../images/hero-building-1920.webp 1920w, ../images/hero-building.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
+  <div class="hop-visit-bg"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/hero-building.webp" srcset="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/hero-building-1920.webp 1920w, https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/hero-building.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
   <div class="hop-wrap">
     <div class="hop-visit-grid">
       <div class="hop-visit-copy hop-reveal">
@@ -427,7 +449,7 @@ html.lenis,html.lenis body{height:auto}
 <footer class="hop-foot">
   <div class="hop-wrap">
     <div class="hop-foot-top">
-      <a class="hop-logo" href="#hop-root" aria-label="Back to top"><img src="../images/logo-house-of-prominance.png" alt="House of Prominance" width="332" height="186" loading="lazy"></a>
+      <a class="hop-logo" href="#hop-root" aria-label="Back to top"><img src="https://YOUR-SITE.com/wp-content/uploads/house-of-prominance/logo-house-of-prominance.png" alt="House of Prominance" width="332" height="186" loading="lazy"></a>
       <nav class="hop-foot-nav" aria-label="Footer">
         <a href="#hop-house">The House</a><a href="#hop-collections">The collections</a><a href="#hop-manufacturing">Manufacturing</a><a href="#hop-visit">Plan your visit</a>
       </nav>
@@ -552,9 +574,9 @@ html.lenis,html.lenis body{height:auto}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f['email'].value.trim())) bad.push('email');
     if(bad.length){bad.forEach(function(n){f[n].classList.add('hop-bad')});f[bad[0]].focus();say('Please check the highlighted fields.','err');return}
     var endpoint=form.getAttribute('data-endpoint')||'/wp-admin/admin-ajax.php';
-    var fd=new FormData(form); fd.append('action','hop_visit_request'); fd.append('page',location.href);
+    var fd=new URLSearchParams(new FormData(form)); fd.append('action','hop_visit_request'); fd.append('page',location.href);
     btn.disabled=true; say('Sending…');
-    fetch(endpoint,{method:'POST',body:fd,credentials:'same-origin'})
+    fetch(endpoint,{method:'POST',body:fd,credentials:'same-origin',headers:{'Accept':'application/json'}})
       .then(function(r){return r.json()})
       .then(function(j){
         if(j&&j.success){
@@ -570,4 +592,3 @@ html.lenis,html.lenis body{height:auto}
   });
 })();
 </script>
-</body></html>

@@ -160,7 +160,7 @@ html.lenis,html.lenis body{height:auto}
 .hop-visit-bg img{position:absolute;max-width:none;width:149%;min-height:170%;object-fit:cover;object-position:80% 90%;left:-10%;bottom:-6%}
 .hop-visit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,32,54,.55),rgba(20,32,54,.15) 55%,rgba(20,32,54,.1))}
 .hop-visit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
-.hop-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,725px);gap:60px;align-items:center}
+.hop-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(725px,58%));gap:60px;align-items:center}
 .hop-visit .hop-eyebrow{color:var(--gold);font-size:10.5px;margin-bottom:12px}
 .hop-visit .hop-h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,66px);line-height:1.1;color:#fff;letter-spacing:-.005em}
 .hop-visit-copy .hop-p{color:rgba(255,255,255,.92);font-family:'Poppins',sans-serif;font-weight:300;font-size:16px;line-height:1.8;margin-top:24px;max-width:420px}
@@ -212,9 +212,10 @@ html.lenis,html.lenis body{height:auto}
  .hop .hop-menu a::after{display:none}
  .hop-hero-main{min-height:0}
  .hop-hero-bg img{object-position:80% center}
- .hop-hero-main::after{background:linear-gradient(180deg,rgba(14,24,42,.55),rgba(14,24,42,.35) 45%,rgba(14,24,42,.75))}
+ .hop-hero-main::after{background:linear-gradient(180deg,rgba(14,24,42,.62),rgba(14,24,42,.5) 40%,rgba(14,24,42,.82))}
  .hop-hero-body{min-height:0;padding-top:150px;padding-bottom:60px}
- .hop-facts .hop-wrap{grid-template-columns:1fr;gap:18px;padding-top:26px;padding-bottom:28px}
+ .hop-facts .hop-wrap{grid-template-columns:repeat(3,1fr);gap:18px;padding-top:24px;padding-bottom:26px}
+ .hop-facts b{font-size:clamp(17px,2.9vw,26px)}
  .hop-house{padding:64px 0 72px}
  .hop-house-head,.hop-coll-head,.hop-mfg-grid,.hop-net-grid,.hop-many-grid,.hop-visit-grid{grid-template-columns:1fr;gap:28px}
  .hop-house-head .hop-copy{padding-top:0}
@@ -222,7 +223,7 @@ html.lenis,html.lenis body{height:auto}
  .hop-imag{padding:70px 0 90px}
  .hop-imag-frame{grid-template-columns:1fr}
  .hop-imag-frame::before,.hop-imag-frame::after{display:none}
- .hop-imag-img{min-height:0;aspect-ratio:4/3.2;border-radius:6px}
+ .hop-imag-img{min-height:0;aspect-ratio:16/10;border-radius:6px}
  .hop-imag-copy{padding:34px 0 64px;max-width:none}
  .hop-seal{right:0;bottom:-40px;width:96px}
  .hop-coll{padding:72px 0}
@@ -232,20 +233,42 @@ html.lenis,html.lenis body{height:auto}
  .hop-grid.g3 .hop-card:last-child{grid-column:1/-1}
  .hop-grid.g3 .hop-card:last-child figure{aspect-ratio:631/291}
  .hop-mfg{padding:64px 0}
- .hop-mfg-img{order:-1;aspect-ratio:4/3}
+ .hop-mfg-img{order:-1;aspect-ratio:16/10}
  .hop-net{padding:72px 0}
  .hop-map{order:-1;margin:0}
  .hop-map img{max-width:480px;margin:0 auto}
  .hop-many{padding:64px 0}
- .hop-many-img{aspect-ratio:4/3.4}
+ .hop-many-img{aspect-ratio:16/11}
  .hop-visit{padding:72px 0}
+ .hop-visit-bg img{width:100%;height:100%;min-height:0;left:0;bottom:0;object-position:78% 75%}
+ .hop-visit::before{background:linear-gradient(180deg,rgba(14,22,40,.72),rgba(14,22,40,.55) 45%,rgba(14,22,40,.78))}
  .hop-foot-top{flex-direction:column}
 }
 @media (max-width:600px){
+ .hop-facts .hop-wrap{grid-template-columns:1fr;gap:16px}
+ .hop-facts b{font-size:22px}
+ .hop-imag-img{aspect-ratio:4/3.2}
+ .hop-mfg-img{aspect-ratio:4/3}
+ .hop-many-img{aspect-ratio:4/3.4}
+ .hop .hop-h1{font-size:clamp(32px,9.4vw,48px)}
+}
+@media (max-width:400px){
+ .hop .hop-h2{font-size:28px}
+ .hop .hop-visit .hop-h2{font-size:36px}
+ .hop-form-card{padding:26px 14px}
+ .hop .hop-form select{font-size:13px;padding:0 34px 0 12px;background-position:right 12px center}
+ .hop .hop-form input{font-size:13px;padding:0 12px}
+}
+@media (max-width:520px){
+ .hop-mfg .hop-stat:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+ .hop-stat b{font-size:clamp(28px,9vw,40px)}
  .hop-grid.g3{grid-template-columns:1fr}
  .hop .hop-form{grid-template-columns:1fr}
  .hop-form-card{padding:30px 20px}
  .hop-net .hop-stats{gap:24px 40px}
+ .hop-mfg .hop-stats{gap:28px 24px}
  .hop-actions{gap:18px}
  .hop-foot-nav{gap:10px 24px}
  .hop-foot-bot{flex-direction:column}
@@ -578,9 +601,9 @@ html.lenis,html.lenis body{height:auto}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f['email'].value.trim())) bad.push('email');
     if(bad.length){bad.forEach(function(n){f[n].classList.add('hop-bad')});f[bad[0]].focus();say('Please check the highlighted fields.','err');return}
     var endpoint=form.getAttribute('data-endpoint')||'/wp-admin/admin-ajax.php';
-    var fd=new FormData(form); fd.append('action','hop_visit_request'); fd.append('page',location.href);
+    var fd=new URLSearchParams(new FormData(form)); fd.append('action','hop_visit_request'); fd.append('page',location.href);
     btn.disabled=true; say('Sending…');
-    fetch(endpoint,{method:'POST',body:fd,credentials:'same-origin'})
+    fetch(endpoint,{method:'POST',body:fd,credentials:'same-origin',headers:{'Accept':'application/json'}})
       .then(function(r){return r.json()})
       .then(function(j){
         if(j&&j.success){
