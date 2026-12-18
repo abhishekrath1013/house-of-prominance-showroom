@@ -136,7 +136,7 @@ html.lenis,html.lenis body{height:auto}
 .hop-cities{display:flex;flex-wrap:wrap;gap:6px 0;font-family:'Poppins',sans-serif;font-weight:300;font-size:15px;color:#fff}
 .hop-cities li:not(:last-child)::after{content:"\00b7";margin:0 9px;opacity:.7}
 .hop-map{position:relative;margin-right:-40px}
-.hop-map img{width:100%;max-width:700px;margin-left:auto;opacity:.72}
+.hop-map img{width:100%;max-width:700px;margin-left:auto;opacity:.72;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
 .hop-map::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;left:29.4%;top:32.4%;border:1px solid #6fd16f;animation:hopPulse 2.6s ease-out infinite;pointer-events:none;margin:-10px 0 0 -10px}
 @keyframes hopPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3);opacity:0}}
 /* ---------- many possibilities ---------- */
