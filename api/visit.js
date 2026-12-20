@@ -5,6 +5,19 @@
 //   VISIT_FROM       verified sender, e.g. "House of Prominance <noreply@yourdomain.com>"
 const hits = new Map(); // tiny in-memory rate limit (per warm instance)
 
+// Indian mobile -> "+91XXXXXXXXXX" (accepts 10 digits, leading 0, 91 or +91 prefix), or '' if invalid.
+const normPhone = (raw) => {
+  const t = String(raw || '').trim().replace(/[\s\-().]/g, '');
+  if (!/^\+?\d+$/.test(t)) return '';
+  let d = t.replace(/\D/g, '');
+  if (t[0] === '+') return d.length === 12 && d.startsWith('91') ? '+' + d : '';
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 10) return '+91' + d;
+  if (d.length === 11 && d[0] === '0') return '+91' + d.slice(1);
+  if (d.length === 12 && d.startsWith('91')) return '+' + d;
+  return '';
+};
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ success: false });
   const b = req.body || {};
@@ -15,8 +28,8 @@ module.exports = async (req, res) => {
   if (hits.get(ip) && now - hits.get(ip) < 30000) return res.status(429).json({ success: false });
 
   const clean = (v, n = 200) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);
-  const name = clean(b.name), phone = clean(b.phone, 30), email = clean(b.email), coll = clean(b.collection);
-  if (name.length < 2 || !/^[0-9+\-\s()]{8,18}$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+  const name = clean(b.name), phone = normPhone(clean(b.phone, 30)), email = clean(b.email), coll = clean(b.collection);
+  if (name.length < 2 || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
     return res.status(400).json({ success: false });
 
   const key = process.env.RESEND_API_KEY;

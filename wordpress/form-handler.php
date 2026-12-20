@@ -18,11 +18,24 @@ function hop_visit_request() {
 
     $name  = sanitize_text_field(wp_unslash($_POST['name'] ?? ''));
     $phone = sanitize_text_field(wp_unslash($_POST['phone'] ?? ''));
+    // Indian mobile -> "+91XXXXXXXXXX" (10 digits, leading 0, 91 or +91 prefix accepted); '' if invalid
+    $t = preg_replace('/[\s\-().]/', '', $phone);
+    $d = preg_replace('/\D/', '', $t);
+    $phone = '';
+    if (preg_match('/^\+?\d+$/', $t)) {
+        if ($t[0] === '+')                                            $phone = (strlen($d) === 12 && strpos($d, '91') === 0) ? '+' . $d : '';
+        else {
+            if (strpos($d, '00') === 0) $d = substr($d, 2);
+            if (strlen($d) === 10)                                    $phone = '+91' . $d;
+            elseif (strlen($d) === 11 && $d[0] === '0')               $phone = '+91' . substr($d, 1);
+            elseif (strlen($d) === 12 && strpos($d, '91') === 0)      $phone = '+' . $d;
+        }
+    }
     $email = sanitize_email(wp_unslash($_POST['email'] ?? ''));
     $coll  = sanitize_text_field(wp_unslash($_POST['collection'] ?? ''));
     $page  = esc_url_raw(wp_unslash($_POST['page'] ?? ''));
 
-    if (strlen($name) < 2 || !preg_match('/^[0-9+\-\s()]{8,18}$/', $phone) || !is_email($email)) {
+    if (strlen($name) < 2 || $phone === '' || !is_email($email)) {
         wp_send_json_error('Invalid details', 400);
     }
 

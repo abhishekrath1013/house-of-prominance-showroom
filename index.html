@@ -588,17 +588,31 @@ html.lenis,html.lenis body{height:auto}
   /* form */
   var form=root.querySelector('#hop-form'), status=form.querySelector('.hop-status'), btn=form.querySelector('.hop-submit'), card=form.closest('.hop-form-card');
   function say(msg,cls){status.textContent=msg;status.className='hop-status '+(cls||'')}
+  /* Indian mobile: accepts 9876543210, 09876543210, 91 9876543210, +91 98765 43210, 0091...; returns "+91XXXXXXXXXX" or '' */
+  function normPhone(raw){
+    var t=String(raw).trim().replace(/[\s\-().]/g,''), plus=t.charAt(0)==='+';
+    if(!/^\+?\d+$/.test(t)) return '';
+    var d=t.replace(/\D/g,'');
+    if(plus){ if(d.length===12&&d.slice(0,2)==='91') return '+'+d; return ''; }
+    if(d.slice(0,2)==='00') d=d.slice(2);
+    if(d.length===10) return '+91'+d;
+    if(d.length===11&&d.charAt(0)==='0') return '+91'+d.slice(1);
+    if(d.length===12&&d.slice(0,2)==='91') return '+'+d;
+    return '';
+  }
+  form.elements['phone'].addEventListener('input',function(){this.classList.remove('hop-bad')});
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(form.elements['website'].value) return;
     var f=form.elements,bad=[];
     ['name','phone','email'].forEach(function(n){f[n].classList.remove('hop-bad')});
     if(f['name'].value.trim().length<2) bad.push('name');
-    if(!/^[0-9+\-\s()]{8,18}$/.test(f['phone'].value.trim())) bad.push('phone');
+    var phone=normPhone(f['phone'].value);
+    if(!phone) bad.push('phone');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f['email'].value.trim())) bad.push('email');
-    if(bad.length){bad.forEach(function(n){f[n].classList.add('hop-bad')});f[bad[0]].focus();say('Please check the highlighted fields.','err');return}
+    if(bad.length){bad.forEach(function(n){f[n].classList.add('hop-bad')});f[bad[0]].focus();say(bad.length===1&&bad[0]==='phone'?'Please enter a valid 10-digit phone number. A leading 0 or +91 is fine.':'Please check the highlighted fields.','err');return}
     var endpoint=form.getAttribute('data-endpoint')||'/wp-admin/admin-ajax.php';
-    var fd=new URLSearchParams(new FormData(form)); fd.append('action','hop_visit_request'); fd.append('page',location.href);
+    var fd=new URLSearchParams(new FormData(form)); fd.set('phone',phone); fd.append('action','hop_visit_request'); fd.append('page',location.href);
     btn.disabled=true; say('Sending…');
     fetch(endpoint,{method:'POST',body:fd,credentials:'same-origin',headers:{'Accept':'application/json'}})
       .then(function(r){return r.json()})
