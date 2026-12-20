@@ -478,6 +478,14 @@ html.lenis,html.lenis body{height:auto}
 (function(){
   var root=document.getElementById('hop-root'); if(!root||root.__hop) return; root.__hop=1;
   root.classList.add('hop-js');
+  /* favicon: use the wax seal on this page only, overriding the theme's site icon */
+  (function(){
+    var h=document.head;
+    h.querySelectorAll('link[rel~="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"],link[rel="apple-touch-icon-precomposed"]').forEach(function(l){l.parentNode.removeChild(l)});
+    function ic(rel,href,sizes){var l=document.createElement('link');l.rel=rel;l.href=href;if(sizes){l.sizes=sizes;l.type='image/png'}h.appendChild(l)}
+    ic('icon','images/favicon-32.png','32x32');
+    ic('apple-touch-icon','images/apple-touch-icon.png','180x180');
+  })();
   /* full-bleed inside any WPBakery row/column */
   function bleed(){
     root.style.marginLeft='0'; root.style.width='auto';
