@@ -34,7 +34,10 @@ def scope_css(css, pfx="#hop-root"):
                 if sel.startswith(("html", ".lenis")): sels.append(sel)
                 elif re.match(r"\.hop(?![\w-])", sel): sels.append(pfx + sel[4:])
                 else: sels.append(pfx + " " + sel)
-            out.append(",".join(sels) + "{" + re.sub(r"\s*\n\s*", " ", body.strip()) + "}")
+            body = re.sub(r"\s*\n\s*", " ", body.strip())
+            # the theme forces 'font-family: Open Sans !important' on p/h1-h6, so ours must be !important too
+            body = re.sub(r"(?<![\w-])(font-family\s*:[^;}]*?)\s*(;|$)", lambda m: m.group(1) + "!important" + m.group(2) if "important" not in m.group(1) else m.group(0), body)
+            out.append(",".join(sels) + "{" + body + "}")
     return "\n".join(out)
 def wp_scope(html):
     return re.sub(r"(<style>)(.*?)(</style>)", lambda m: m.group(1) + "\n" + scope_css(m.group(2)) + "\n" + m.group(3), html, count=1, flags=re.S)
