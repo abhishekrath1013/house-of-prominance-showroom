@@ -18,7 +18,7 @@
 /* type */
 .hop .hop-eyebrow{display:block;font-family:'Poppins',sans-serif;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;color:var(--brown);margin-bottom:14px}
 .hop .hop-h2{font-family:'Poppins',sans-serif;font-weight:300;font-size:clamp(32px,3.9vw,56px);line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
-.hop .hop-p{font-size:clamp(15px,1.12vw,16px);line-height:1.65;color:#3d443f;font-weight:400}
+.hop .hop-p{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:clamp(15px,1.12vw,16px);line-height:1.65;color:#3d443f;font-weight:400}
 .hop .hop-p+.hop-p{margin-top:16px}
 /* reveal */
 .hop.hop-js .hop-reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -112,7 +112,7 @@ html.lenis,html.lenis body{height:auto}
 .hop-card-body{padding:24px 24px 26px;flex:1}
 .hop-card small{display:block;font-family:'Poppins',sans-serif;font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#2b302c;margin-bottom:3px}
 .hop .hop-card h3{font-family:'Poppins',sans-serif;font-weight:400;font-size:clamp(21px,1.9vw,26px);line-height:1.25;color:var(--ink);letter-spacing:-.005em}
-.hop-card p{font-size:14px;line-height:1.7;color:var(--ink-2);margin-top:8px;max-width:440px}
+.hop-card p{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.7;color:var(--ink-2);margin-top:8px;max-width:440px}
 /* ---------- manufacturing ---------- */
 .hop-mfg{background:var(--sand);padding:84px 0 84px}
 .hop-mfg-grid{display:grid;grid-template-columns:minmax(0,576px) minmax(0,608px);justify-content:space-between;gap:64px;align-items:center}
@@ -493,6 +493,8 @@ html.lenis,html.lenis body{height:auto}
     root.style.marginLeft=(-l)+'px'; root.style.width=w+'px';
   }
   bleed(); window.addEventListener('resize',bleed); window.addEventListener('load',bleed);
+  /* theme wrappers (WPBakery row/column margins) can leave a white strip under the footer: zero their bottom spacing */
+  for(var w=root.parentElement;w&&w!==document.body&&w!==document.documentElement;w=w.parentElement){w.style.marginBottom='0';w.style.paddingBottom='0'}
   /* mobile menu */
   var burger=root.querySelector('.hop-burger'), menu=root.querySelector('#hop-menu');
   function closeMenu(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}

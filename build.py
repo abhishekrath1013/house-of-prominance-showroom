@@ -11,8 +11,35 @@ def tidy(t):
     t = re.sub(r"<!--.*?-->\s*", "", t, flags=re.S)           # drop comments
     t = "\n".join(l for l in t.splitlines() if l.strip())      # no blank lines (wpautop safe)
     return t
+def scope_css(css, pfx="#hop-root"):
+    """WordPress themes ship ID-based rules (e.g. '#wrap p', '#wrap h1') that beat plain class selectors.
+    Prefix every selector with the page's own ID so this page's styles win, exactly as on the static site."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out, pos = [], 0
+    while True:
+        i = css.find("{", pos)
+        if i < 0: break
+        depth, j = 1, i + 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(css[j], 0); j += 1
+        prelude, body = css[pos:i].strip(), css[i + 1:j - 1]
+        pos = j
+        if prelude.startswith(("@media", "@supports")):
+            out.append(prelude + "{\n" + scope_css(body, pfx) + "\n}")
+        elif prelude.startswith("@"):
+            out.append(prelude + "{" + re.sub(r"\s*\n\s*", " ", body.strip()) + "}")
+        else:
+            sels = []
+            for sel in (x.strip() for x in prelude.split(",")):
+                if sel.startswith(("html", ".lenis")): sels.append(sel)
+                elif re.match(r"\.hop(?![\w-])", sel): sels.append(pfx + sel[4:])
+                else: sels.append(pfx + " " + sel)
+            out.append(",".join(sels) + "{" + re.sub(r"\s*\n\s*", " ", body.strip()) + "}")
+    return "\n".join(out)
+def wp_scope(html):
+    return re.sub(r"(<style>)(.*?)(</style>)", lambda m: m.group(1) + "\n" + scope_css(m.group(2)) + "\n" + m.group(3), html, count=1, flags=re.S)
 out = root/"wordpress"; out.mkdir(exist_ok=True)
-(out/"wpbakery-raw-html.html").write_text(tidy(src).replace("{{IMG}}", base), encoding="utf-8")
+(out/"wpbakery-raw-html.html").write_text(wp_scope(tidy(src).replace("{{IMG}}", base)), encoding="utf-8")
 site = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>House of Prominance Delhi · Inaugural Week 23–31 December 2026</title>'
