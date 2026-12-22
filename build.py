@@ -56,7 +56,7 @@ site = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
         '<meta property="og:description" content="Windows, interiors, seating and architectural surfaces, brought together under one roof. Inaugural week 23–31 December 2026.">'
         '<meta property="og:type" content="website">'
         '<style>html,body{margin:0;background:#f8f4ed}</style></head><body>\n'
-        + tidy(src).replace("{{IMG}}", "images").replace('data-endpoint=""', 'data-endpoint="/api/visit"') + "\n</body></html>")
+        + tidy(src).replace("{{IMG}}", "images") +"\n</body></html>")
 (root/"index.html").write_text(site, encoding="utf-8")
 print("index.html (Vercel)", (root/"index.html").stat().st_size//1024, "KB")
 print("base url:", base)
